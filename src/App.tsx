@@ -63,7 +63,8 @@ function BrowserBuild({ progress, lang }: { progress: number; lang: 'pt' | 'en' 
   const code = reveal(progress, .60, .10)
   const button = reveal(progress, .71, .08)
   const polish = reveal(progress, .83, .12)
-  const full = reveal(progress, .91, .08)\n  const pt = lang === 'pt'
+  const full = reveal(progress, .91, .08)
+  const pt = lang === 'pt'
   return <div className="browser-shell" style={{ opacity: reveal(progress, .015, .12), transform: `translate3d(0,${(1-reveal(progress,.015,.12))*34}px,0) scale(${.94+.06*reveal(progress,.015,.12)})` }}>
     <div className="browser-top"><div className="window-dots"><i/><i/><i/></div><span>BRWS / LIVE PREVIEW</span><div className="window-status"><b/> LIVE BUILD</div></div>
     <div className="browser-page">
@@ -95,7 +96,10 @@ function BrowserBuild({ progress, lang }: { progress: number; lang: 'pt' | 'en' 
 }
 
 export default function App() {
-  const [lang, setLang] = useState<'pt' | 'en'>('pt')\n  const pt = lang === 'pt'\n  const phases = copy[lang].map((p, i) => ({ n: String(i+1).padStart(2,'0'), tag:p[0], title:p[1], copy:p[2] }))\n  const storyRef = useRef<HTMLElement>(null)
+  const [lang, setLang] = useState<'pt' | 'en'>('pt')
+  const pt = lang === 'pt'
+  const phases = copy[lang].map((p, i) => ({ n: String(i+1).padStart(2,'0'), tag:p[0], title:p[1], copy:p[2] }))
+  const storyRef = useRef<HTMLElement>(null)
   const progress = useStoryProgress(storyRef)
   const index = Math.min(7, Math.floor(progress * 8))
   const percent = Math.round(progress * 100)
