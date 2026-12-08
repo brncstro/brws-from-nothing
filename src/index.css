@@ -100,3 +100,18 @@
 .studio-footer{padding:20px 7vw;font-size:7px}.studio-footer>span:nth-child(2){display:none}
 }
 @media(prefers-reduced-motion:reduce){.studio-site *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Build animation: deliberate spacing and a clean resolved preview */
+.build-cards{bottom:12%;gap:14px}
+.build-cards>div{min-width:0;min-height:112px;padding:14px 16px}
+.build-finish{bottom:3.5%;left:7%;z-index:6;letter-spacing:.14em}
+.code-float{z-index:4;pointer-events:none}
+.build-action{top:54%;right:7%;bottom:auto;z-index:5;box-shadow:0 8px 24px #0005}
+.polish-glow{z-index:1}
+@media(max-width:620px){
+  .build-cards{bottom:15%;gap:5px}
+  .build-cards>div{min-height:72px;height:72px;padding:7px}
+  .build-action{top:53%;right:6%;bottom:auto;padding:8px 9px}
+  .build-finish{bottom:4%;left:6%;font-size:5px}
+}
