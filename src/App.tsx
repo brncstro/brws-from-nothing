@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 
 const phases = [
   { n:'01', tag:'THE BEGINNING', title:'A blank canvas.', copy:'No colours. No components. No shortcuts. Just a clear space and a question: what should this experience become?' },
@@ -11,7 +12,7 @@ const phases = [
   { n:'08', tag:'THE EXPERIENCE', title:'Now, it feels alive.', copy:'A complete experience. Thoughtfully designed, carefully built and ready to meet the world.' },
 ]
 
-function useStoryProgress(ref: React.RefObject<HTMLElement>) {
+function useStoryProgress(ref: RefObject<HTMLElement>) {
   const [progress, setProgress] = useState(0)
   useEffect(() => {
     let frame = 0
