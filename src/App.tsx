@@ -70,7 +70,7 @@ function BrowserBuild({ progress, lang }: { progress: number; lang: 'pt' | 'en' 
     <div className="browser-page">
       <div className="blueprint" style={{ opacity: grid * .72 }} />
       <div className="build-nav" style={{ opacity: nav, transform: `translateY(${(1-nav)*16}px)` }}>
-        <div className="build-logo">BR<span>.</span><small> WEB STUDIO</small></div><div className="build-links"><span>{pt ? 'EXPERIÊNCIAS' : 'EXPERIENCES'}</span><span>{pt ? 'SERVIÇOS' : 'SERVICES'}</span><span>{pt ? 'CONTACTO' : 'CONTACT'</span></div><div className="nav-cta">{pt ? 'VAMOS FALAR' : "LET'S TALK"} ↗</div>
+        <div className="build-logo">BR<span>.</span><small> WEB STUDIO</small></div><div className="build-links"><span>{pt ? 'EXPERIÊNCIAS' : 'EXPERIENCES'}</span><span>{pt ? 'SERVIÇOS' : 'SERVICES'}</span><span>{pt ? 'CONTACTO' : 'CONTACT'}</span></div><div className="nav-cta">{pt ? 'VAMOS FALAR' : "LET'S TALK"} ↗</div>
       </div>
       <div className="build-orb" style={{ opacity: orb, transform: `translateY(${(1-orb)*35}px) scale(${.72+.28*orb}) rotate(${(1-orb)*-12}deg)` }} />
       <div className="build-hero" style={{ opacity: headline, transform: `translateY(${(1-headline)*24}px)` }}>
@@ -124,7 +124,7 @@ export default function App() {
     </section>
     <section className="outro">
       <div className="outro-top"><span className="micro">{pt ? 'O RESULTADO DE CADA DECISÃO' : 'THE RESULT OF EVERY DECISION'}</span><span className="micro">BR WEB STUDIO / 2026</span></div>
-      <h2>{pt ? <>NÃO É SÓ<br/>UM WEBSITE<span>.</span><br/><em>É UMA EXPERIÊNCIA.</></> : <>NOT JUST<br/>A WEBSITE<span>.</span><br/><em>AN EXPERIENCE.</></>}</h2>
+      <h2>{pt ? <>NÃO É SÓ<br/>UM WEBSITE<span>.</span><br/><em>É UMA EXPERIÊNCIA.</em></> : <>NOT JUST<br/>A WEBSITE<span>.</span><br/><em>AN EXPERIENCE.</em></>}</h2>
       <div className="outro-bottom"><p>{pt ? <>Da primeira tela em branco<br/>ao mais pequeno detalhe.</> : <>From the first blank canvas<br/>to the smallest final detail.</>}</p><a href="https://brwebstudio.vercel.app" target="_blank" rel="noreferrer">{pt ? 'CONHECE O BR WEB STUDIO' : 'DISCOVER BR WEB STUDIO'} <span>↗</span></a></div>
     </section>
     <footer><span>BR <b>WEB STUDIO</b></span><span>{pt ? 'DESIGN FEITO PARA MARCAR.' : 'DESIGNED TO MAKE AN IMPRESSION.'}</span><span>© 2026</span></footer>
