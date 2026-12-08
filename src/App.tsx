@@ -134,7 +134,7 @@ function BrowserBuild({ progress, lang }: { progress: number; lang: 'pt' | 'en' 
   </div>
 }
 
-function StudioSections({ lang, onLanguageContact }: { lang:'pt'|'en'; onLanguageContact:()=>void }) {
+function StudioSections({ lang }: { lang:'pt'|'en' }) {
   const t = studioCopy[lang]
   const [sale,setSale] = useState('250'), [leads,setLeads] = useState('5'), [rate,setRate] = useState('40')
   const [form,setForm] = useState({name:'',business:'',email:'',type:'Website',message:''})
@@ -221,6 +221,6 @@ export default function App() {
       <h2>{pt?<>NÃO É SÓ<br/>UM WEBSITE<span>.</span><br/><em>É UMA EXPERIÊNCIA.</em></>:<>NOT JUST<br/>A WEBSITE<span>.</span><br/><em>AN EXPERIENCE.</em></>}</h2>
       <div className="outro-bottom"><p>{pt?<>Da primeira tela em branco<br/>ao mais pequeno detalhe.</>:<>From the first blank canvas<br/>to the smallest final detail.</>}</p><a href="#estudio">{pt?'DESCOBRE O ESTÚDIO':'DISCOVER THE STUDIO'} <span>↓</span></a></div>
     </section>
-    <StudioSections lang={lang} onLanguageContact={()=>{}}/>
+    <StudioSections lang={lang}/>
   </main>
 }
