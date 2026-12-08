@@ -57,26 +57,26 @@ function BrowserBuild({ progress }: { progress: number }) {
     <div className="browser-page">
       <div className="blueprint" style={{ opacity: grid * .72 }} />
       <div className="build-nav" style={{ opacity: nav, transform: `translateY(${(1-nav)*16}px)` }}>
-        <div className="build-logo">north<span>.</span></div><div className="build-links"><span>STUDIO</span><span>PROJECTS</span><span>ABOUT</span></div><div className="nav-cta">LET'S TALK ↗</div>
+        <div className="build-logo">BR<span>.</span><small> WEB STUDIO</small></div><div className="build-links"><span>EXPERIÊNCIAS</span><span>SERVIÇOS</span><span>CONTACTO</span></div><div className="nav-cta">VAMOS FALAR ↗</div>
       </div>
       <div className="build-orb" style={{ opacity: orb, transform: `translateY(${(1-orb)*35}px) scale(${.72+.28*orb}) rotate(${(1-orb)*-12}deg)` }} />
       <div className="build-hero" style={{ opacity: headline, transform: `translateY(${(1-headline)*24}px)` }}>
-        <div className="eyebrow"><span/> INDEPENDENT CREATIVE STUDIO</div>
-        <h3>Make room<br/>for <em>what's next.</em></h3>
-        <p>We turn ambitious ideas into digital experiences that move people forward.</p>
+        <div className="eyebrow"><span/> ESTÚDIO DIGITAL INDEPENDENTE</div>
+        <h3>Não criamos<br/>apenas <em>sites.</em></h3>
+        <p>Criamos experiências digitais que dão vida à identidade do teu negócio.</p>
         <div className="build-line" />
       </div>
       <div className="build-cards" style={{ opacity: cards, transform: `translateY(${(1-cards)*25}px)` }}>
-        <div><small>01 / STRATEGY</small><b>Think<br/>clearly.</b><span>Direction with purpose ↗</span></div>
-        <div><small>02 / DESIGN</small><b>Make it<br/>matter.</b><span>Distinct by design ↗</span></div>
-        <div><small>03 / DIGITAL</small><b>Build<br/>better.</b><span>Made to perform ↗</span></div>
+        <div><small>01 / ESTRATÉGIA</small><b>Pensar<br/>com intenção.</b><span>Direção com propósito ↗</span></div>
+        <div><small>02 / DESIGN</small><b>Criar<br/>identidade.</b><span>Design com personalidade ↗</span></div>
+        <div><small>03 / DIGITAL</small><b>Construir<br/>melhor.</b><span>Feito para funcionar ↗</span></div>
       </div>
       <div className="code-float" style={{ opacity: code, transform: `translateY(${(1-code)*18}px)` }}>
-        <div className="code-head"><span>experience.tsx</span><span>● ● ●</span></div>
-        <code><i>const</i> experience = {'{'}<br/><span>  strategy:</span> <b>'clear'</b>,<br/><span>  design:</span> <b>'intentional'</b>,<br/><span>  detail:</span> <b>'everywhere'</b><br/>{'}'}<br/><i>return</i> <b>&lt;Experience /&gt;</b></code>
+        <div className="code-head"><span>br-experience.tsx</span><span>● ● ●</span></div>
+        <code><i>const</i> experience = {'{'}<br/><span>  strategy:</span> <b>'clarity'</b>,<br/><span>  design:</span> <b>'identity'</b>,<br/><span>  result:</span> <b>'impact'</b><br/>{'}'}<br/><i>return</i> <b>&lt;BRExperience /&gt;</b></code>
       </div>
-      <div className="build-action" style={{ opacity: button, transform: `translateY(${(1-button)*12}px)` }}>START A PROJECT ↗</div>
-      <div className="build-finish" style={{ opacity: full }}>BUILT WITH INTENTION — BR WEB STUDIO</div>
+      <div className="build-action" style={{ opacity: button, transform: `translateY(${(1-button)*12}px)` }}>COMEÇAR UM PROJETO ↗</div>
+      <div className="build-finish" style={{ opacity: full }}>DESIGN · CÓDIGO · MOVIMENTO — BR WEB STUDIO</div>
       <div className="polish-glow" style={{ opacity: polish * .4 }} />
     </div>
   </div>
@@ -92,7 +92,7 @@ export default function App() {
     <section className="intro">
       <div className="intro-top"><span className="micro">DIGITAL CRAFT / AN INTERACTIVE STORY</span><span className="micro">SCROLL TO EXPLORE ↓</span></div>
       <h1>FROM<br/>NOTHING<span>.</span><br/><em>TO SOMETHING.</em></h1>
-      <div className="intro-bottom"><p>A website isn't simply made.<br/>It's <strong>imagined, shaped and brought to life.</strong></p><div className="scroll-indicator"><span/> KEEP SCROLLING</div></div>
+      <div className="intro-bottom"><p>Um website não aparece por acaso.<br/>É <strong>imaginado, desenhado e construído.</strong></p><div className="scroll-indicator"><span/> KEEP SCROLLING</div></div>
       <div className="intro-index">BRWS / EXPERIMENT 001</div>
     </section>
     <section className="story" ref={storyRef}>
@@ -102,14 +102,14 @@ export default function App() {
           <div className="phase-content" key={index}><div className="micro lime">{phases[index].tag}</div><h2>{phases[index].title}</h2><p>{phases[index].copy}</p></div>
           <div className="aside-bottom">A THOUGHTFUL PROCESS.<br/>A BETTER EXPERIENCE.</div>
         </aside>
-        <div className="build-stage"><BrowserBuild progress={progress}/><div className="stage-caption"><span>THE WEBSITE, IN THE MAKING</span><span>SCROLL PROGRESS — {String(percent).padStart(2,'0')}%</span></div></div>
+        <div className="build-stage"><BrowserBuild progress={progress}/><div className="stage-caption"><span>O WEBSITE, EM CONSTRUÇÃO</span><span>SCROLL PROGRESS — {String(percent).padStart(2,'0')}%</span></div></div>
         <aside className="story-progress"><div className="progress-top"><span>THE PROCESS</span><b>{String(percent).padStart(2,'0')}%</b></div><div className="progress-rail"><i style={{ height: percent+'%' }}/></div><div className="progress-steps">{phases.map((phase,i)=><div className={i===index?'active':i<index?'passed':''} key={phase.n}><span>{phase.n}</span><small>{phase.tag}</small></div>)}</div><div className="progress-bottom">08 STEPS / ONE EXPERIENCE</div></aside>
       </div>
     </section>
     <section className="outro">
       <div className="outro-top"><span className="micro">THE RESULT OF EVERY DECISION</span><span className="micro">BR WEB STUDIO / 2026</span></div>
-      <h2>NOT JUST<br/>A WEBSITE<span>.</span><br/><em>AN EXPERIENCE.</em></h2>
-      <div className="outro-bottom"><p>From the first blank canvas<br/>to the smallest final detail.</p><a href="https://brwebstudio.vercel.app" target="_blank" rel="noreferrer">DISCOVER BR WEB STUDIO <span>↗</span></a></div>
+      <h2>NÃO É SÓ<br/>UM WEBSITE<span>.</span><br/><em>É UMA EXPERIÊNCIA.</em></h2>
+      <div className="outro-bottom"><p>Da primeira tela em branco<br/>ao mais pequeno detalhe.</p><a href="https://brwebstudio.vercel.app" target="_blank" rel="noreferrer">CONHECE O BR WEB STUDIO <span>↗</span></a></div>
     </section>
     <footer><span>BR <b>WEB STUDIO</b></span><span>DESIGNED TO MAKE AN IMPRESSION.</span><span>© 2026</span></footer>
   </main>
