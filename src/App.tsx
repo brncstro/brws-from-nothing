@@ -104,6 +104,8 @@ function BrowserBuild({ progress, lang }: { progress: number; lang: 'pt' | 'en' 
   const grid = reveal(progress,.105,.09), nav = reveal(progress,.20,.09), orb = reveal(progress,.29,.12)
   const headline = reveal(progress,.38,.11), cards = reveal(progress,.49,.10), code = reveal(progress,.60,.10)
   const button = reveal(progress,.71,.08), polish = reveal(progress,.83,.12), full = reveal(progress,.91,.08)
+  const codeVisible = code * (1 - reveal(progress,.73,.10))
+  const actionVisible = button * (1 - full)
   const pt = lang === 'pt'
   return <div className="browser-shell" style={{ opacity: reveal(progress,.015,.12), transform: `translate3d(0,${(1-reveal(progress,.015,.12))*34}px,0) scale(${.94+.06*reveal(progress,.015,.12)})` }}>
     <div className="browser-top"><div className="window-dots"><i/><i/><i/></div><span>BRWS / LIVE PREVIEW</span><div className="window-status"><b/> LIVE BUILD</div></div>
@@ -123,11 +125,11 @@ function BrowserBuild({ progress, lang }: { progress: number; lang: 'pt' | 'en' 
         <div><small>02 / DESIGN</small><b>{pt?<>Criar<br/>identidade.</>:<>Create<br/>an identity.</>}</b><span>{pt?'Design com personalidade':'Design with personality'} ↗</span></div>
         <div><small>{pt?'03 / DIGITAL':'03 / DIGITAL'}</small><b>{pt?<>Construir<br/>melhor.</>:<>Build<br/>better.</>}</b><span>{pt?'Feito para funcionar':'Built to perform'} ↗</span></div>
       </div>
-      <div className="code-float" style={{ opacity:code, transform:`translateY(${(1-code)*18}px)` }}>
+      <div className="code-float" style={{ opacity:codeVisible, transform:`translateY(${(1-code)*18}px) scale(${.98+.02*codeVisible})`, visibility:codeVisible < .02 ? "hidden" : "visible" }}>
         <div className="code-head"><span>br-experience.tsx</span><span>● ● ●</span></div>
         <code><i>const</i> experience = {'{'}<br/><span>  strategy:</span> <b>'clarity'</b>,<br/><span>  design:</span> <b>'identity'</b>,<br/><span>  result:</span> <b>'impact'</b><br/>{'}'}<br/><i>return</i> <b>&lt;BRExperience /&gt;</b></code>
       </div>
-      <div className="build-action" style={{ opacity:button, transform:`translateY(${(1-button)*12}px)` }}>{pt?'COMEÇAR UM PROJETO':'START A PROJECT'} ↗</div>
+      <div className="build-action" style={{ opacity:actionVisible, transform:`translateY(${(1-button)*12}px)`, visibility:actionVisible < .02 ? "hidden" : "visible" }}>{pt?'COMEÇAR UM PROJETO':'START A PROJECT'} ↗</div>
       <div className="build-finish" style={{ opacity:full }}>{pt?'DESIGN · CÓDIGO · MOVIMENTO':'DESIGN · CODE · MOTION'} — BR WEB STUDIO</div>
       <div className="polish-glow" style={{ opacity:polish*.4 }} />
     </div>
