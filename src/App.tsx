@@ -103,7 +103,7 @@ export default function App() {
     <header className="site-header"><a href="#" className="brand">BR <span>WEB STUDIO</span></a><span className="header-note">{pt ? "UMA HISTÓRIA DE CRIAÇÃO" : "A STORY OF CREATION"} <i>—</i> 001</span><div className="header-actions"><div className="language-switch" aria-label="Language"><button className={pt ? "selected" : ""} onClick={() => setLang("pt")} aria-pressed={pt}>PT</button><span>/</span><button className={!pt ? "selected" : ""} onClick={() => setLang("en")} aria-pressed={!pt}>EN</button></div><a className="header-link" href="https://brwebstudio.vercel.app" target="_blank" rel="noreferrer">{pt ? "ESTÚDIO" : "STUDIO"} ↗</a></div></header>
     <section className="intro">
       <div className="intro-top"><span className="micro">{pt ? 'DESIGN DIGITAL / UMA HISTÓRIA INTERATIVA' : 'DIGITAL CRAFT / AN INTERACTIVE STORY'}</span><span className="micro">{pt ? 'DESLIZA PARA EXPLORAR' : 'SCROLL TO EXPLORE'} ↓</span></div>
-      <h1>FROM<br/>NOTHING<span>.</span><br/><em>TO SOMETHING.</em></h1>
+      <h1>{pt ? <>DO<br/>NADA<span>.</span><br/><em>A ALGO.</em></> : <>FROM<br/>NOTHING<span>.</span><br/><em>TO SOMETHING.</em></>}</h1>
       <div className="intro-bottom"><p>{pt ? <>Um website não aparece por acaso.<br/>É <strong>imaginado, desenhado e construído.</strong></> : <>A website doesn’t happen by chance.<br/><strong>It is imagined, designed and built.</strong></>}</p><div className="scroll-indicator"><span/> {pt ? 'CONTINUA A DESCER' : 'KEEP SCROLLING'}</div></div>
       <div className="intro-index">BRWS / {pt ? 'EXPERIÊNCIA' : 'EXPERIMENT'} 001</div>
     </section>
@@ -112,15 +112,15 @@ export default function App() {
         <aside className="story-aside">
           <div className="phase-counter"><span>{phases[index].n}</span> / 08</div>
           <div className="phase-content" key={index}><div className="micro lime">{phases[index].tag}</div><h2>{phases[index].title}</h2><p>{phases[index].copy}</p></div>
-          <div className="aside-bottom">A THOUGHTFUL PROCESS.<br/>A BETTER EXPERIENCE.</div>
+          <div className="aside-bottom">{pt ? <>UM PROCESSO CUIDADO.<br/>UMA EXPERIÊNCIA MELHOR.</> : <>A THOUGHTFUL PROCESS.<br/>A BETTER EXPERIENCE.</>}</div>
         </aside>
-        <div className="build-stage"><BrowserBuild progress={progress} lang={lang}/><div className="stage-caption"><span>{pt ? 'O WEBSITE, EM CONSTRUÇÃO' : 'THE WEBSITE, IN THE MAKING'}</span><span>SCROLL PROGRESS — {String(percent).padStart(2,'0')}%</span></div></div>
+        <div className="build-stage"><BrowserBuild progress={progress} lang={lang}/><div className="stage-caption"><span>{pt ? 'O WEBSITE, EM CONSTRUÇÃO' : 'THE WEBSITE, IN THE MAKING'}</span><span>{pt ? 'PROGRESSO' : 'SCROLL PROGRESS'} — {String(percent).padStart(2,'0')}%</span></div></div>
         <aside className="story-progress"><div className="progress-top"><span>{pt ? 'O PROCESSO' : 'THE PROCESS'}</span><b>{String(percent).padStart(2,'0')}%</b></div><div className="progress-rail"><i style={{ height: percent+'%' }}/></div><div className="progress-steps">{phases.map((phase,i)=><div className={i===index?'active':i<index?'passed':''} key={phase.n}><span>{phase.n}</span><small>{phase.tag}</small></div>)}</div><div className="progress-bottom">{pt ? '8 ETAPAS / UMA EXPERIÊNCIA' : '08 STEPS / ONE EXPERIENCE'}</div></aside>
       </div>
     </section>
     <section className="outro">
       <div className="outro-top"><span className="micro">{pt ? 'O RESULTADO DE CADA DECISÃO' : 'THE RESULT OF EVERY DECISION'}</span><span className="micro">BR WEB STUDIO / 2026</span></div>
-      <h2>{pt ? <>NÃO É SÓ<br/>UM WEBSITE<span>.</span><br/><em>É UMA EXPERIÊNCIA.</> : <>NOT JUST<br/>A WEBSITE<span>.</span><br/><em>AN EXPERIENCE.</>}</</h2>
+      <h2>{pt ? <>NÃO É SÓ<br/>UM WEBSITE<span>.</span><br/><em>É UMA EXPERIÊNCIA.</></> : <>NOT JUST<br/>A WEBSITE<span>.</span><br/><em>AN EXPERIENCE.</></>}</h2>
       <div className="outro-bottom"><p>{pt ? <>Da primeira tela em branco<br/>ao mais pequeno detalhe.</> : <>From the first blank canvas<br/>to the smallest final detail.</>}</p><a href="https://brwebstudio.vercel.app" target="_blank" rel="noreferrer">{pt ? 'CONHECE O BR WEB STUDIO' : 'DISCOVER BR WEB STUDIO'} <span>↗</span></a></div>
     </section>
     <footer><span>BR <b>WEB STUDIO</b></span><span>{pt ? 'DESIGN FEITO PARA MARCAR.' : 'DESIGNED TO MAKE AN IMPRESSION.'}</span><span>© 2026</span></footer>
